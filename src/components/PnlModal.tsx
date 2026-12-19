@@ -38,7 +38,9 @@ export function PnlModal({
   return (
     <div className="absolute inset-0 z-40 flex items-end bg-black/70 p-2 sm:items-center">
       <div className="bevel max-h-[96%] w-full overflow-y-auto bg-[#1c2b48] p-3">
-        <div className="pixel-font text-[10px] text-[#f0c14a]">RUN REPORT</div>
+        <div className="pixel-font text-[10px] text-[#f0c14a]">
+          DAY {report.careerDay} REPORT
+        </div>
         <div
           className={`mt-1 text-3xl ${report.roiPct >= 0 ? 'text-[#5dffb0]' : 'text-[#ff5d73]'}`}
         >

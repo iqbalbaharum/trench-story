@@ -6,7 +6,11 @@ export type DevTag = 'Clean' | '1 Migration' | '3 Prior Rugs' | 'Bundled'
 
 export type Hype = 'Dead' | 'Warming' | 'Viral'
 
-export type CharacterMood = 'idle' | 'fire' | 'sweat' | 'slam'
+export type CharacterMood = 'idle' | 'type' | 'fire' | 'sweat' | 'slam'
+
+export type TrenchColumn = 'new' | 'bonded' | 'migrated'
+
+export type Screen = 'title' | 'intro' | 'play'
 
 export type LifestyleId =
   | 'matcha'
@@ -22,6 +26,16 @@ export type ShopItemId = LifestyleId | ToolId
 
 export type ShopKind = 'lifestyle' | 'tool'
 
+export type StoryEventId =
+  | 'first2x'
+  | 'firstRug'
+  | 'firstFlex'
+  | 'studio'
+  | 'lambo'
+  | 'penthouse'
+  | 'jet'
+  | 'wendys'
+
 export interface ShopItem {
   id: ShopItemId
   kind: ShopKind
@@ -34,30 +48,46 @@ export interface ShopItem {
 export interface CoinDef {
   ticker: string
   name: string
+  handle: string
 }
 
 export interface Position {
+  coinId: string
   ticker: string
   name: string
   solCost: number
   tokens: number
   entryMult: number
+  entryMc: number
 }
 
 export interface LiveCoin {
   id: string
   ticker: string
   name: string
+  handle: string
   archetype: Archetype
+  column: TrenchColumn
   top10: number
+  devPct: number
+  bundlerPct: number
+  sniperPct: number
+  xFollowers: number
   devTag: DevTag
   hype: Hype
   mult: number
   startMc: number
+  mc: number
+  volume: number
+  txCount: number
+  ageSec: number
+  bondingPct: number
   history: number[]
   tick: number
   rugged: boolean
   migrated: boolean
+  crashed: boolean
+  crashLife: number
   banner: string | null
   bannerLife: number
   warning: string | null
@@ -66,6 +96,7 @@ export interface LiveCoin {
   rugTick: number
   ctoTick: number
   seed: number
+  avatarHue: number
 }
 
 export interface FloatingPopup {
@@ -77,6 +108,11 @@ export interface FloatingPopup {
   color: string
 }
 
+export interface SpeechBubble {
+  text: string
+  life: number
+}
+
 export interface ClosedTrade {
   ticker: string
   pnl: number
@@ -84,12 +120,29 @@ export interface ClosedTrade {
   rugged: boolean
 }
 
+export interface DialogueBeat {
+  speaker: string
+  portrait: 'mom' | 'player' | 'wendys' | 'narrator'
+  text: string
+}
+
+export interface StoryEvent {
+  id: StoryEventId
+  title: string
+  beats: DialogueBeat[]
+}
+
 export interface MetaState {
+  handle: string
   tradingWallet: number
   lifestyle: LifestyleId[]
   tools: ToolId[]
   roomTier: RoomTier
   lifetimeBestRoi: number
+  careerDay: number
+  introSeen: boolean
+  seenEvents: StoryEventId[]
+  hasSave: boolean
 }
 
 export interface RunState {
@@ -97,7 +150,8 @@ export interface RunState {
   remainingMs: number
   startingSol: number
   wallet: number
-  coin: LiveCoin
+  coins: LiveCoin[]
+  selectedId: string | null
   position: Position | null
   mood: CharacterMood
   moodUntil: number
@@ -108,6 +162,8 @@ export interface RunState {
   ended: boolean
   endReason: 'timer' | 'bust' | null
   lastTickAt: number
+  lastSpawnAt: number
+  speech: SpeechBubble | null
 }
 
 export interface PnlReport {
@@ -121,6 +177,8 @@ export interface PnlReport {
   roast: string
   busted: boolean
   roomTier: RoomTier
+  careerDay: number
+  handle: string
 }
 
 export interface RoomViewModel {
@@ -129,8 +187,19 @@ export interface RoomViewModel {
   tools: ToolId[]
   mood: CharacterMood
   popups: FloatingPopup[]
+  speech: SpeechBubble | null
   holding: boolean
   coinTicker: string
   wallet: number
   timerLabel: string
+  dayLabel: string
+  handle: string
+  preview?: boolean
+}
+
+export interface CareerGoal {
+  id: string
+  label: string
+  targetSol: number
+  done: boolean
 }

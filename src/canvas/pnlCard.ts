@@ -22,7 +22,7 @@ export function renderPnlCard(report: PnlReport): HTMLCanvasElement {
   ctx.fillText('TRENCH STORY', 90, 140)
   ctx.fillStyle = '#9bb0d3'
   ctx.font = '36px VT323, monospace'
-  ctx.fillText('2-MINUTE RUN REPORT', 90, 190)
+  ctx.fillText(`DAY ${report.careerDay}  ·  ${report.handle}  ·  2-MINUTE RUN`, 90, 190)
 
   ctx.fillStyle = report.roiPct >= 0 ? '#5dffb0' : '#ff5d73'
   ctx.font = 'bold 54px "Press Start 2P", monospace'

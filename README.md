@@ -1,6 +1,6 @@
 # Trench Story
 
-Mobile-first, zero-backend arcade prototype: a Kairosoft-style isometric pixel room plus a 2-minute Solana meme-coin trench.
+Kairosoft-style isometric career sim meets a GMGN-style Solana trenches scanner.
 
 No login. No wallet popup. Pure client-side React + TypeScript + Tailwind.
 
@@ -11,25 +11,26 @@ npm install
 npm run dev
 ```
 
-Open the local URL. You drop straight into a 2-minute run.
+The title screen waits for **Start New Career** or **Continue Career**. A new career plays a short skippable intro, then drops you into Day 1 in your parents' basement.
 
 ## Loop
 
-- Start with **1.00 SOL** in the Trading Wallet on a fresh save.
-- Trade one parody pump.fun coin at a time: Buy 0.5, Buy All-In, Sell 50%, Sell 100%, Next Coin.
-- Read the 3-clue DD strip: Top 10 %, Dev Tag, Hype.
-- Coin archetypes: Clean Runner (~30%), Dev Rug (~35%), Slow Bleed (~35%).
-- Spend Trading SOL in the **Flex Shop** on lifestyle flex (visible in the room, safe from rugs) or trencher tools.
-- Pawn lifestyle items at 70% if the trench goes cold.
-- When the timer hits 0:00, or the wallet busts under 0.05 SOL with no bag, the PnL card appears. Download a PNG or share to X.
+- Start with **1.00 SOL**. Scan the live **New / Almost Bonded / Migrated** board.
+- Read dense token rows: age, MC, volume, TX, Top 10 %, Dev %, Bundler %, X followers.
+- **Quick Buy** from a row, or open the chart drawer for presets (`0.25`, `0.5`, `1 SOL`, `Max` / `25%`, `50%`, `100%`).
+- One bag at a time. Active positions stay visible in the ticker bar.
+- Spend Trading SOL in the **Flex Shop**. Lifestyle flex is safe from rugs and upgrades the isometric room.
+- Career goals: Basement → Modern Studio (50 SOL) → Lambo (250 SOL) → Skyline Penthouse (500 SOL) → Private Jet (1,000 SOL).
+- Story popups fire on first 2x, first rug, first flex, move-out, Lambo, Penthouse, Jet, and Wendy's Paycheck.
+- Each run lasts 2:00. The PnL card appears when the timer ends or the wallet busts.
 
 ## Persistence
 
-`localStorage` key `trench-story-v1` stores Trading Wallet, lifestyle items, tools, room tier, and lifetime best ROI. Wallet SOL carries across runs so studio / penthouse flex stays reachable. A bust can be recovered with a free 1.00 SOL Wendy's Paycheck or by pawning flex.
+`localStorage` key `trench-story-v2` stores handle, wallet, lifestyle, tools, room tier, career day, and seen story beats. Legacy `trench-story-v1` saves still continue.
 
 ## Stack
 
 - Vite + React 19 + TypeScript
 - Tailwind CSS 4
-- HTML5 canvas room (`image-rendering: pixelated`) and 1-second live chart
+- HTML5 canvas isometric rooms and 1-second live charts
 - Client-side canvas PnL card

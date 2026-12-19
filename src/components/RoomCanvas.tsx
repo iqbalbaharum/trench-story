@@ -2,7 +2,13 @@ import { useEffect, useRef } from 'react'
 import { drawRoom, ROOM_H, ROOM_W } from '../canvas/room'
 import type { RoomViewModel } from '../types'
 
-export function RoomCanvas({ vm }: { vm: RoomViewModel }) {
+export function RoomCanvas({
+  vm,
+  fit = 'contain',
+}: {
+  vm: RoomViewModel
+  fit?: 'contain' | 'cover'
+}) {
   const ref = useRef<HTMLCanvasElement>(null)
   const vmRef = useRef(vm)
 
@@ -27,7 +33,9 @@ export function RoomCanvas({ vm }: { vm: RoomViewModel }) {
       ref={ref}
       width={ROOM_W}
       height={ROOM_H}
-      className="pixelated h-full w-full bg-[#10182c] object-contain"
+      className={`pixelated h-full w-full bg-[#10182c] ${
+        fit === 'cover' ? 'object-cover' : 'object-contain'
+      }`}
       aria-label="Isometric trencher room"
     />
   )

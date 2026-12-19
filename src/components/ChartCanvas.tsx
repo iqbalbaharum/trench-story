@@ -28,7 +28,7 @@ export function ChartCanvas({
   return (
     <canvas
       ref={ref}
-      className="h-[72px] w-full rounded-sm border-2 border-[#0b1220] bg-[#0c1424]"
+      className="h-[78px] w-full rounded-sm border-2 border-[#0b1220] bg-[#0c1424] md:h-[110px]"
       aria-label="Live coin chart"
     />
   )

@@ -50,8 +50,8 @@ export function sprite(
   }
 }
 
-export const ISO_TW = 20
-export const ISO_TH = 10
+export const ISO_TW = 28
+export const ISO_TH = 14
 
 export function iso(
   x: number,

@@ -1,5 +1,5 @@
 import type { LiveCoin, Position } from '../types'
-import { fmtMc } from '../game/format'
+import { fmtMcValue } from '../game/format'
 
 export function drawChart(
   canvas: HTMLCanvasElement,
@@ -10,7 +10,7 @@ export function drawChart(
   if (!ctx) return
   const dpr = Math.max(1, Math.floor(window.devicePixelRatio || 1))
   const cssW = canvas.clientWidth || 320
-  const cssH = canvas.clientHeight || 92
+  const cssH = canvas.clientHeight || 120
   if (canvas.width !== cssW * dpr || canvas.height !== cssH * dpr) {
     canvas.width = cssW * dpr
     canvas.height = cssH * dpr
@@ -38,7 +38,7 @@ export function drawChart(
   const xAt = (i: number) => (i / Math.max(1, hist.length - 1)) * (cssW - 8) + 4
   const yAt = (v: number) => cssH - 8 - ((v - min) / span) * (cssH - 18)
 
-  if (position) {
+  if (position && position.coinId === coin.id) {
     const ey = yAt(position.entryMult)
     ctx.strokeStyle = '#f0c14a'
     ctx.setLineDash([3, 3])
@@ -71,7 +71,7 @@ export function drawChart(
 
   ctx.fillStyle = '#9bb0d3'
   ctx.font = '12px VT323, monospace'
-  ctx.fillText(fmtMc(coin.mult, coin.startMc), cssW - 62, 12)
+  ctx.fillText(fmtMcValue(coin.mc), cssW - 62, 12)
 
   if (coin.banner) {
     ctx.fillStyle = coin.rugged ? '#ff5d73' : '#f0c14a'

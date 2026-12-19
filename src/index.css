@@ -31,6 +31,10 @@ body,
   font-family: "VT323", ui-monospace, monospace;
 }
 
+#root {
+  position: relative;
+}
+
 body {
   overflow: hidden;
 }

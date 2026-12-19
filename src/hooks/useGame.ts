@@ -44,8 +44,8 @@ function makePopup(text: string, color: string): FloatingPopup {
   return {
     id: popupSeq++,
     text,
-    x: 280 + Math.random() * 40,
-    y: 168 + Math.random() * 14,
+    x: 330 + Math.random() * 40,
+    y: 210 + Math.random() * 14,
     life: 28,
     color,
   }
@@ -61,6 +61,8 @@ export function useGame() {
   const [screen, setScreen] = useState<Screen>('title')
   const [popups, setPopups] = useState<FloatingPopup[]>([])
   const [shopOpen, setShopOpen] = useState(false)
+  const [trenchesOpen, setTrenchesOpen] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
   const [report, setReport] = useState<PnlReport | null>(null)
   const [toast, setToast] = useState<string | null>(null)
   const [tradeOpen, setTradeOpen] = useState(false)
@@ -77,8 +79,8 @@ export function useGame() {
     metaRef.current = meta
     runRef.current = run
     screenRef.current = screen
-    pausedRef.current = Boolean(dialogue) || shopOpen || Boolean(report)
-  }, [dialogue, meta, report, run, screen, shopOpen])
+    pausedRef.current = Boolean(dialogue) || shopOpen || menuOpen || Boolean(report)
+  }, [dialogue, menuOpen, meta, report, run, screen, shopOpen])
 
   const persist = useCallback((nextMeta: MetaState, nextRun: RunState) => {
     const synced = syncMetaWallet(nextMeta, nextRun)
@@ -117,6 +119,8 @@ export function useGame() {
     setReport(pnl)
     setShopOpen(false)
     setTradeOpen(false)
+    setTrenchesOpen(false)
+    setMenuOpen(false)
   }, [])
 
   useEffect(() => {
@@ -183,6 +187,8 @@ export function useGame() {
     setPopups([])
     setShopOpen(false)
     setTradeOpen(false)
+    setTrenchesOpen(false)
+    setMenuOpen(false)
     setStoryId(null)
     if (playIntro) {
       setScreen('intro')
@@ -364,6 +370,8 @@ export function useGame() {
     setPopups([])
     setShopOpen(false)
     setTradeOpen(false)
+    setTrenchesOpen(false)
+    setMenuOpen(false)
     setScreen('play')
   }, [])
 
@@ -405,6 +413,36 @@ export function useGame() {
     startFresh(1, marked)
   }, [meta, openStory, startFresh])
 
+  const onQuitToTitle = useCallback(() => {
+    const synced = syncMetaWallet(meta, run)
+    setMeta(synced)
+    saveMeta(synced)
+    setShopOpen(false)
+    setTradeOpen(false)
+    setTrenchesOpen(false)
+    setMenuOpen(false)
+    setReport(null)
+    setDialogue(null)
+    setStoryId(null)
+    setScreen('title')
+  }, [meta, run])
+
+  const onNewGameFromMenu = useCallback(() => {
+    clearCareer()
+    setMeta({ ...DEFAULT_META })
+    setRun(idleRun())
+    setReport(null)
+    setPopups([])
+    setShopOpen(false)
+    setTradeOpen(false)
+    setTrenchesOpen(false)
+    setMenuOpen(false)
+    setDialogue(null)
+    setStoryId(null)
+    setToast(null)
+    setScreen('title')
+  }, [])
+
   const selected = selectedCoin(run)
   const held = heldCoin(run)
 
@@ -432,6 +470,8 @@ export function useGame() {
     screen,
     report,
     shopOpen,
+    trenchesOpen,
+    menuOpen,
     toast,
     tradeOpen,
     mobileTab,
@@ -448,8 +488,12 @@ export function useGame() {
     pnl: unrealizedPnl(run),
     bag: run.position ? unrealizedPnl(run) + run.position.solCost : 0,
     setShopOpen,
+    setTrenchesOpen,
+    setMenuOpen,
     setTradeOpen,
     setMobileTab,
+    onQuitToTitle,
+    onNewGameFromMenu,
     onStartNew,
     onContinue,
     advanceDialogue,

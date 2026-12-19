@@ -46,7 +46,7 @@ export function DialogueBox({
               className="bevel-btn bg-[#f0c14a] px-4 py-2 text-lg text-[#10182c]"
               onClick={onNext}
             >
-              {index + 1 >= total ? 'Scan' : 'Next'}
+              {index + 1 >= total ? 'OK' : 'Next'}
             </button>
           </div>
         </div>

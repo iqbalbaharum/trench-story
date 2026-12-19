@@ -22,18 +22,20 @@ export function FlexShop({
   const tools = SHOP_ITEMS.filter((item) => item.kind === 'tool')
 
   return (
-    <div className="absolute inset-0 z-50 flex items-end bg-black/55 p-2">
-      <div className="bevel max-h-[92%] w-full overflow-y-auto bg-[#1c2b48] p-3">
+    <div className="absolute inset-0 z-50 flex items-stretch justify-center bg-black/60 p-2 sm:items-center">
+      <div className="bevel flex max-h-full w-full max-w-[720px] flex-col overflow-hidden bg-[#1c2b48] p-3">
         <div className="mb-2 flex items-center justify-between">
-          <h2 className="pixel-font text-[11px] text-[#f0c14a]">FLEX SHOP</h2>
+          <h2 className="pixel-font text-[11px] text-[#f0c14a]">FLEX & GEAR VENDING</h2>
           <button
             type="button"
-            className="bevel-btn bg-[#d7ecff] px-3 py-1 text-lg text-[#1a2744]"
+            aria-label="Close shop"
+            className="bevel-btn bg-[#8a2438] px-3 py-1 text-lg text-white"
             onClick={onClose}
           >
-            Close
+            X
           </button>
         </div>
+        <div className="min-h-0 flex-1 overflow-y-auto">
         <p className="mb-3 text-lg text-[#9bb0d3]">
           Wallet {fmtSol(wallet)} SOL · Safe assets shrug off rugs
         </p>
@@ -105,6 +107,7 @@ export function FlexShop({
         <p className="text-lg text-[#9bb0d3]">
           Lifestyle items pawn back at 70% value. Room tier drops if you sell the lease.
         </p>
+        </div>
       </div>
     </div>
   )
